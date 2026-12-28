@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alyona – your AI Russian teacher</title>
+<meta name="description" content="Aljona, eine kleine KI-Lehrerin für Russisch: ausprobieren, mit einer echten Lehrerin verbinden oder kopieren und selbst weiterbauen.">
+<meta name="theme-color" content="#1c3f94">
+<link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png"><link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#0b1430);--ink:light-dark(#0e1a3a,#e9eefb);--soft:light-dark(#4a5677,#aab6d6);--blue:#1c3f94;--blue2:light-dark(#dfe6f6,#16234d);--card:light-dark(#ffffff,#121d42);--red:#c8102e;--line:light-dark(#d3dbee,#26346a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ru{font-family:"PT Serif",Georgia,serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:60px 0 0;position:relative}
+.lang{position:absolute;top:12px;right:14px;display:flex;gap:4px;background:#ffffff22;border-radius:999px;padding:3px;z-index:2}
+.lang button{border:0;background:transparent;color:#fff;font-weight:700;font-size:14px;min-width:44px;min-height:36px;border-radius:999px}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--blue)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:end}
+.hero h1{font-size:clamp(38px,6vw,60px)}
+.hero p{font-size:18px;max-width:34em;color:#dbe4ff}
+.hero .face{border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:3/4;max-height:560px;justify-self:center;width:100%;max-width:430px;background:#b9cbe0}
+.hero video{width:100%;height:100%;object-fit:cover;display:block}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.cta a,.cta button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:0;text-decoration:none;font-weight:600}
+.cta .p{background:#fff;color:var(--blue)}.cta .s{background:transparent;color:#fff;border:2px solid #ffffff88}
+.tag{display:inline-block;background:#ffffff22;border-radius:999px;padding:4px 12px;font-size:14px;margin-bottom:14px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .face{max-width:340px}}
+</style>
+<header class="hero">
+ <div class="lang" role="group" aria-label="Sprache / Language"><button data-l="de" aria-pressed="true">DE</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <div class="wrap">
+  <div>
+   <span class="tag" data-i="tag">Prototype · sister of the Chinese teacher 柯乐笛</span>
+   <h1 data-i="h1"><span class="ru">Привет! Я Алёна.</span><br>Your Russian teacher, from the very first letter.</h1>
+   <p data-i="hero">She lives in a data centre, teaches people who grew up with the Latin alphabet, and doesn't smile at you until she knows you. Then she does.</p>
+   <div class="cta">
+    <a class="p" href="learn/" data-i="c0"></a>
+    <a class="s" href="#song" data-i="c1"></a>
+    <a class="s" href="hi/" data-i="c4"></a>
+   </div>
+  </div>
+  <div class="face"><video src="media/hero.mp4" poster="media/portrait.jpg" autoplay muted loop playsinline aria-label="Alyona, animated portrait"></video></div>
+ </div>
+</header>
+
+
+<style>
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:20px}
+.path{display:block;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:16px;padding:18px;text-decoration:none}
+.path.r{border-top-color:var(--red)}
+.path b{display:block;font-family:"PT Serif",Georgia,serif;font-size:23px;line-height:1.15;margin-bottom:6px}
+.path span{color:var(--soft);font-size:16px}
+</style>
+<section class="sec" style="padding-bottom:0">
+ <div class="wrap"><h2 data-i="wh"></h2>
+  <div class="paths"><a class="path" href="learn/" data-i="w1"></a><a class="path" href="#teacher" data-i="w2"></a><a class="path r" href="#build" data-i="w3"></a></div>
+ </div>
+</section>
+<style>
+.song{padding:56px 0;background:var(--bg)}
+.song .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:22px}
+.song video{width:100%;border-radius:16px;background:#000;display:block;aspect-ratio:16/9}
+.lyr{display:grid;gap:8px}
+.lyr div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.lyr b{font-size:12px;font-weight:700;color:var(--soft)}
+.lyr .you b{color:var(--red)}
+.lyr span .ru{font-size:19px;display:block}
+.lyr small{color:var(--soft);font-size:14px}
+@media(max-width:760px){.song .grid{grid-template-columns:1fr}}
+</style>
+<section class="song" id="song">
+ <div class="wrap">
+  <h2 data-i="songh">Her song is the first lesson</h2>
+  <p style="color:var(--soft);max-width:44em" data-i="songp">36 seconds, call and response. She sings a line, you sing it back. Eight words of Russian before you've even pressed "start".</p>
+  <div class="grid">
+   <video id="mv" src="media/song.mp4" poster="media/song.jpg" controls playsinline preload="metadata"></video>
+   <div class="lyr" id="lyr"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.sec{padding:56px 0}.sec.b{background:var(--blue2)}.sec.d{background:var(--blue);color:#fff}
+.lead{color:var(--soft);max-width:44em;margin:10px 0 0}.sec.d .lead{color:#dbe4ff}
+.tcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px}
+.tcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--ink);text-decoration:none}
+.tcard b{font-family:"PT Serif",Georgia,serif;font-size:21px;display:block}.tcard .pr{font-weight:700;color:var(--red)}.tcard span{display:block;font-size:15px}
+.fine{font-size:14px;color:var(--soft);max-width:46em;margin-top:12px}
+.plan{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:760px}
+.plan li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.plan b{display:block}
+.steps{counter-reset:s;list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px;max-width:780px}
+.steps>li{counter-increment:s;background:#ffffff14;border-radius:18px;padding:18px 18px 18px 66px;position:relative}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font:700 19px "PT Serif",Georgia,serif}
+.steps h3{font-size:22px;margin:3px 0 6px}.steps p{margin:6px 0;color:#e6ecff}
+.lnk{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:999px;background:#fff;color:var(--blue);font-weight:700;text-decoration:none;border:0;margin:8px 8px 0 0}
+.lnk.o{background:transparent;color:#fff;border:2px solid #ffffff88}
+.msgbox{background:#fff;color:#0e1a3a;border-radius:14px;padding:14px;margin-top:10px;white-space:pre-wrap;font-size:15px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}
+.ideas div{background:#ffffff14;border-radius:14px;padding:14px;font-size:15px}
+.letter{max-width:640px;margin:0 auto;font-family:"PT Serif",Georgia,serif;font-size:21px;line-height:1.5}
+.letter p{margin:0 0 .8em}.letter h2{margin-bottom:.6em}
+@media(max-width:520px){.steps>li{padding:62px 16px 18px}}
+</style>
+<section class="sec b" id="teacher">
+ <div class="wrap">
+  <h2 data-i="th"></h2><p class="lead" data-i="tp"></p>
+  <div class="tcards" id="tcards"></div>
+  <p class="fine" data-i="tf"></p>
+  <ul class="plan"><li data-i="p1"></li><li data-i="p2"></li><li data-i="p3"></li></ul>
+ </div>
+</section>
+<style>
+.try{background:var(--blue2);padding:56px 0}
+.try .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;margin-top:20px;align-items:start}
+.rings{position:relative;aspect-ratio:1;max-width:520px;width:100%;margin:0 auto}
+.rings .r{position:absolute;inset:0;margin:auto;border-radius:50%;border:2px dashed var(--line)}
+.dot{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:6px 11px;white-space:nowrap;border-radius:999px;border:2px solid var(--blue);background:var(--card);color:var(--ink);font-family:"PT Serif",Georgia,serif;font-size:15px;line-height:1.2;max-width:44%;text-align:center}
+.dot.done{background:var(--blue);color:#fff}
+.dot.on{border-color:var(--red);box-shadow:0 0 0 4px #c8102e33}
+.dot.lock{opacity:.35;pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.panel .say{font-family:"PT Serif",Georgia,serif;font-size:30px;line-height:1.15}
+.panel .tr{color:var(--soft);margin:4px 0}
+.panel .en{font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.row button{min-height:46px;padding:0 16px;border-radius:12px;border:2px solid var(--blue);background:transparent;color:var(--ink);font-weight:600}
+.row button.go{background:var(--blue);color:#fff}
+.name{display:flex;gap:8px;align-items:center;margin:0 0 14px}
+.name input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:12em}
+.her{display:flex;gap:12px;align-items:center;margin-top:16px}
+.her img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.her p{margin:0;font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+@media(max-width:820px){.try .grid{grid-template-columns:1fr}.dot{font-size:13px;padding:6px 9px}}
+</style>
+<section class="try" id="try">
+ <div class="wrap">
+  <h2 data-i="tryh">Try it: the sentence ladder</h2>
+  <p style="color:var(--soft);max-width:46em" data-i="tryp">Everything starts in the middle with one word. Each ring adds one new thing, while everything else stays familiar. Tap the glowing step, listen, say it out loud, and the next ring opens.</p>
+  <div class="grid">
+   <div class="rings" id="rings"></div>
+   <div>
+    <div class="name"><label for="nm" data-i="nm">Your name</label><input id="nm" value="Alex" autocomplete="off"></div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+    <div class="her"><img src="media/smile.jpg" alt=""><p id="herline" data-i="herline">Start in the middle. <span class="ru">Не спеши.</span> No rush.</p></div>
+    <p class="note" data-i="note">Sample content. In the real app Alyona listens and corrects your pronunciation; this preview speaks with your phone's Russian voice and trusts you on the rest.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec d" id="build">
+ <div class="wrap">
+  <h2 data-i="bh"></h2><p class="lead" data-i="bp"></p>
+  <ol class="steps">
+   <li><h3 data-i="b1h"></h3><p data-i="b1"></p><a class="lnk" href="https://claude.ai" data-i="b1l"></a></li>
+   <li><h3 data-i="b2h"></h3><p data-i="b2"></p><a class="lnk" href="https://github.com/signup" data-i="b2l"></a></li>
+   <li><h3 data-i="b3h"></h3><p data-i="b3"></p><a class="lnk" href="https://github.com/michaelwartmann/alyona/fork" data-i="b3l"></a></li>
+   <li><h3 data-i="b4h"></h3><p data-i="b4"></p></li>
+   <li><h3 data-i="b5h"></h3><p data-i="b5"></p><div class="msgbox" id="first"></div><button class="lnk" id="copy" data-i="copy"></button><a class="lnk o" href="https://claude.ai/code" data-i="b5l"></a></li>
+   <li><h3 data-i="b6h"></h3><p data-i="b6"></p></li>
+   <li><h3 data-i="b7h"></h3><p data-i="b7"></p></li>
+  </ol>
+  <h3 style="font-size:26px;margin-top:36px" data-i="ih"></h3>
+  <div class="ideas"><div data-i="i1"></div><div data-i="i2"></div><div data-i="i3"></div><div data-i="i4"></div></div>
+  <p class="lead" data-i="other"></p>
+ </div>
+</section>
+<section class="sec" id="note">
+ <div class="wrap"><div class="letter"><h2 data-i="nh"></h2><div data-i="nb"></div></div></div>
+</section>
+<style>
+.her2{background:var(--blue2);padding:56px 0}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding-bottom:8px}
+.shots figure{flex:0 0 min(240px,70%);margin:0;scroll-snap-align:start}
+.shots img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top;border-radius:14px;display:block}
+.shots figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.wide{margin-top:24px;border-radius:18px;overflow:hidden}
+.wide img{width:100%;display:block}
+footer{background:var(--blue);color:#dbe4ff;padding:30px 0;font-size:15px}
+footer b{color:#fff}
+</style>
+<section class="her2">
+ <div class="wrap">
+  <h2 data-i="herh">Who she is</h2>
+  <p style="color:var(--soft);max-width:46em" data-i="herp">Strict but fair, a little reserved, warm once she knows you. Never flirty: liking her means liking a great teacher. What she teaches you and how, that you get to shape.</p>
+  <div class="shots">
+   <figure><img src="media/portrait.jpg" alt="Alyona, calm portrait"><figcaption data-i="f1">First meeting</figcaption></figure>
+   <figure><img src="media/smile.jpg" alt="Alyona smiling"><figcaption data-i="f2">Once she knows you</figcaption></figure>
+   <figure><img src="media/chalkboard.jpg" alt="Alyona at a chalkboard"><figcaption data-i="f3">Teacher mode</figcaption></figure>
+   <figure><img src="media/snow.jpg" alt="Alyona with tea in the snow"><figcaption data-i="f4">Thoughtful</figcaption></figure>
+   <figure><img src="media/photo.jpg" alt="Alyona as a photo-real person"><figcaption data-i="f5">As a real person</figcaption></figure>
+  </div>
+  <div class="wide"><img src="media/datacentre.jpg" alt="Alyona's Russian data centre with Gzhel-painted server racks and a snowy birch forest outside"></div>
+ </div>
+</section>
+<footer><div class="wrap" data-i="foot"></div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const I18N={de:{
+ "tag": "Schwester der Chinesischlehrerin 柯乐笛",
+ "h1": "<span class=\"ru\">Привет! Я Алёна.</span><br>Deine Russischlehrerin, vom allerersten Buchstaben an.",
+ "hero": "Sie wohnt in einem Rechenzentrum, unterrichtet Leute, die mit dem lateinischen Alphabet aufgewachsen sind, und lächelt dich erst an, wenn sie dich kennt. Dann aber schon.",
+ "c0": "▶ Jetzt lernen",
+ "c1": "♪ Ihr Lied ansehen",
+ "c4": "📲 Einem Freund zeigen",
+ "songh": "Ihr Lied ist die erste Lektion",
+ "songp": "36 Sekunden, Ruf und Antwort. Sie singt eine Zeile, du singst sie zurück. Acht Wörter Russisch, bevor du überhaupt auf „Start“ gedrückt hast.",
+ "tryh": "Probier es aus: die Satzleiter",
+ "tryp": "Alles beginnt in der Mitte mit einem Wort. Jeder Ring bringt genau eine neue Sache, alles andere bleibt vertraut. Tippe auf den leuchtenden Schritt, hör zu, sag es laut, und der nächste Ring öffnet sich.",
+ "nm": "Dein Name",
+ "herline": "Fang in der Mitte an. <span class=\"ru\">Не спеши.</span> Keine Eile.",
+ "note": "Diese Vorschau spricht mit der russischen Stimme deines Handys. In der App hört Aljona zu und korrigiert dich.",
+ "herh": "Wer sie ist",
+ "herp": "Streng, aber fair, ein bisschen reserviert, warm, sobald sie dich kennt. Nie kokett: Wer sie mag, mag eine gute Lehrerin.",
+ "f1": "Erste Begegnung",
+ "f2": "Wenn sie dich kennt",
+ "f3": "Lehrerin-Modus",
+ "f4": "Nachdenklich",
+ "f5": "Als echte Person",
+ "SHE": "SIE",
+ "YOU": "DU",
+ "BOTH": "ZUSAMMEN",
+ "hear": "🔊 Anhören",
+ "slow": "Langsamer",
+ "did": "Ich hab’s laut gesagt",
+ "next": "Nächster Ring.",
+ "top": "Du hast die ganze Leiter geschafft. In der App beginnt sie hier ein echtes Gespräch mit dir.",
+ "step": "Schritt",
+ "title": "Aljona · Russisch lernen und selbst weiterbauen",
+ "wh": "Drei Wege, die zusammengehören",
+ "w1": "<b>1 · Üb mit Aljona ›</b><span>Lesen, sprechen, chatten. Gleich hier auf dem Handy, in zehn Minuten die ersten Wörter.</span>",
+ "w2": "<b>2 · Such dir eine echte Lehrerin ›</b><span>Eine Stunde pro Woche mit einem Menschen. Aljona übt mit dir dazwischen.</span>",
+ "w3": "<b>3 · Bau deine eigene ›</b><span>Kopier Aljona und mach mit Claude deine eigene Lehrerin daraus. Auch wenn du noch nie programmiert hast.</span>",
+ "th": "Lern mit einem echten Menschen",
+ "tp": "Aljona ist deine Übungspartnerin, nicht dein Kurs. Das meiste lernst du mit einer echten Lehrerin, eins zu eins per Video. Auf italki gibt es viele, die Deutsch sprechen und gern bei null anfangen. Vier Beispiele:",
+ "ca": "ca.",
+ "hour": "pro Stunde",
+ "tf": "Nur Beispiele, keine Werbung und keine Absprache. Preise vom 28. Dezember 2026, sie können sich ändern. Schau dir die Vorstellungsvideos an und nimm die Person, bei der du gern wiederkommst.",
+ "p1": "<b>Einmal die Woche: deine Lehrerin</b>Sie gibt dir Wörter und Sätze mit und erklärt, was du nicht verstehst.",
+ "p2": "<b>Dazwischen, zehn Minuten am Tag: Aljona</b>Lesen, nachsprechen, chatten. So sitzt es bis zur nächsten Stunde.",
+ "p3": "<b>Wenn du magst: Duolingo oder etwas Ähnliches</b>Gut für die Gewohnheit. Es ersetzt das Sprechen nicht.",
+ "bh": "Bau deine eigene Lehrerin",
+ "bp": "Aljona ist offen. Du darfst sie kopieren, umbauen und dein eigenes Ding daraus machen. Du musst nicht programmieren können: Du sagst Claude, was du willst, und Claude baut es. Plane für den Anfang einen Abend ein.",
+ "b1h": "Hol dir Claude",
+ "b1": "Leg ein Konto an und nimm das Pro-Abo. Ein Monat reicht zum Ausprobieren. Installier auch die Claude-App auf deinem Handy, dann kannst du ihm alles einfach erzählen, statt zu tippen.",
+ "b1l": "claude.ai öffnen",
+ "b2h": "Leg ein GitHub-Konto an",
+ "b2": "GitHub ist der Ort, an dem deine App liegt. Es ist kostenlos und macht aus deiner App auch gleich eine Internetseite.",
+ "b2l": "Konto anlegen",
+ "b3h": "Kopier Aljona",
+ "b3": "Tippe auf den Knopf und dann auf „Create fork“. Jetzt gehört dir eine Kopie. An meiner kannst du nichts kaputt machen.",
+ "b3l": "Aljona kopieren",
+ "b4h": "Schalte deine Seite ein",
+ "b4": "In deiner Kopie: <b>Settings</b> → <b>Pages</b>. Unter „Branch“ <b>main</b> wählen, dann <b>Save</b>. Nach ein paar Minuten läuft deine Aljona unter <b>deinname.github.io/alyona</b>. Lesen und Sprechen gehen sofort und kosten nichts. Am besten mit Chrome.",
+ "b5h": "Gib sie Claude",
+ "b5": "Öffne claude.ai/code, oder „Code“ in der Claude-App. Verbinde GitHub, wähl dein <b>alyona</b> aus und schick diese erste Nachricht:",
+ "copy": "Nachricht kopieren",
+ "copied": "Kopiert ✓",
+ "b5l": "claude.ai/code öffnen",
+ "first": "Hallo Claude! Lies zuerst die Datei CLAUDE.md. Ich habe noch nie programmiert und möchte aus Aljona meine eigene Russischlehrerin machen. Erklär mir alles in einfachen Worten, mach immer nur einen Schritt auf einmal und sag mir genau, wo ich tippen muss. Prüf zuerst, ob meine Seite schon läuft. Dann frag mich, was ich als Erstes lernen will.",
+ "b6h": "Sag, was du willst",
+ "b6": "Zum Beispiel: „Ich will im Restaurant bestellen können. Mach mir eine Lektion dazu.“ Claude baut es und zeigt es dir. Wenn es dir gefällt, sag: „Stell es online.“ Wenn nicht, sag, was dich stört. Mehr ist es nicht. Wenn etwas kaputtgeht, sag auch das. Es lässt sich alles zurückholen.",
+ "b7h": "Später: damit sie antwortet",
+ "b7": "Für den Chat und eine schönere Stimme braucht deine Kopie einen eigenen Schlüssel von <b>openrouter.ai</b>. Lade ein paar Euro auf, setz ein kleines Limit und trag den Schlüssel in der App unter ⚙ ein. Schreib ihn nie in deine Dateien auf GitHub, die kann jeder lesen.",
+ "ih": "Womit du anfangen kannst",
+ "i1": "„Hier sind die Wörter aus meiner letzten Stunde. Üb die mit mir.“",
+ "i2": "„Bau Lektion 2: die restlichen Buchstaben.“",
+ "i3": "„Der Chat ist mir zu leicht. Mach ihn ein bisschen schwerer.“",
+ "i4": "„Ich will jeden Tag drei neue Wörter, und die alten sollen wiederkommen.“",
+ "other": "Das hier ist der Weg mit Claude, weil ich so baue. Mit ChatGPT, Lovable und einer Million anderer Werkzeuge geht es bestimmt auch. Das darfst du dann selbst herausfinden, du Schlingel.",
+ "nh": "Von mir an dich",
+ "nb": "<p>Viele trauen sich an so etwas nicht heran, weil sie nie programmieren gelernt haben. Das brauchst du hier auch nicht. Es reicht, wenn du neugierig bist, dich hinsetzt, Sachen ausprobierst und dranbleibst.</p><p>Alles, was du für den Anfang brauchst, steht auf dieser Seite. Den Anfang machst du selbst. Nicht für mich, für dich.</p><p>Und wenn ich sehe, dass du dranbleibst, helfe ich dir gern.</p><p>Michael</p>",
+ "foot": "<b>Aljona</b> · gebaut von Michael mit Claude · <a style=\"color:#fff\" href=\"https://github.com/michaelwartmann/alyona\">Code auf GitHub</a> · <a style=\"color:#fff\" href=\"https://xn--iqru82bwkw.xn--rhqv96g/\">向日葵.世界</a>"
+},en:{
+ "tag": "Sister of the Chinese teacher 柯乐笛",
+ "h1": "<span class=\"ru\">Привет! Я Алёна.</span><br>Your Russian teacher, from the very first letter.",
+ "hero": "She lives in a data centre, teaches people who grew up with the Latin alphabet, and doesn't smile at you until she knows you. Then she does.",
+ "c0": "▶ Start learning",
+ "c1": "♪ Watch her song",
+ "c4": "📲 Show a friend",
+ "songh": "Her song is the first lesson",
+ "songp": "36 seconds, call and response. She sings a line, you sing it back. Eight words of Russian before you've even pressed \"start\".",
+ "tryh": "Try it: the sentence ladder",
+ "tryp": "Everything starts in the middle with one word. Each ring adds one new thing, while everything else stays familiar. Tap the glowing step, listen, say it out loud, and the next ring opens.",
+ "nm": "Your name",
+ "herline": "Start in the middle. <span class=\"ru\">Не спеши.</span> No rush.",
+ "note": "This preview uses your phone’s own Russian voice. In the app Alyona listens and corrects you.",
+ "herh": "Who she is",
+ "herp": "Strict but fair, a little reserved, warm once she knows you. Never flirty: liking her means liking a good teacher.",
+ "f1": "First meeting",
+ "f2": "Once she knows you",
+ "f3": "Teacher mode",
+ "f4": "Thoughtful",
+ "f5": "As a real person",
+ "SHE": "SHE",
+ "YOU": "YOUR TURN",
+ "BOTH": "TOGETHER",
+ "hear": "🔊 Hear it",
+ "slow": "Slower",
+ "did": "I said it out loud",
+ "next": "Next ring.",
+ "top": "You climbed the whole ladder. In the app this is where she starts a real conversation with you.",
+ "step": "Step",
+ "title": "Alyona · learn Russian and build your own",
+ "wh": "Three paths that belong together",
+ "w1": "<b>1 · Practise with Alyona ›</b><span>Read, speak, chat. Right here on your phone, your first words in ten minutes.</span>",
+ "w2": "<b>2 · Find a real teacher ›</b><span>One hour a week with a person. Alyona practises with you in between.</span>",
+ "w3": "<b>3 · Build your own ›</b><span>Copy Alyona and turn her into your own teacher with Claude. Even if you have never programmed.</span>",
+ "th": "Learn with a real person",
+ "tp": "Alyona is your practice partner, not your course. You learn most with a real teacher, one to one by video. On italki you’ll find many who are happy to start from zero. Four examples, all of whom also speak German:",
+ "ca": "approx.",
+ "hour": "per hour",
+ "tf": "Examples only, no advertising and no arrangement with them. Prices from 28 December 2026, they may change. Watch the intro videos and pick the person you’d like to come back to.",
+ "p1": "<b>Once a week: your teacher</b>She gives you words and sentences to take home and explains what you don’t understand.",
+ "p2": "<b>In between, ten minutes a day: Alyona</b>Read, repeat, chat. So it sticks until the next lesson.",
+ "p3": "<b>If you like: Duolingo or something similar</b>Good for the habit. It doesn’t replace speaking.",
+ "bh": "Build your own teacher",
+ "bp": "Alyona is open. Copy her, change her, make her your own thing. You don’t need to know how to code: you tell Claude what you want and Claude builds it. Set aside an evening for the start.",
+ "b1h": "Get Claude",
+ "b1": "Create an account and take the Pro plan. One month is enough to try it. Install the Claude app on your phone too, then you can simply talk to it instead of typing.",
+ "b1l": "Open claude.ai",
+ "b2h": "Create a GitHub account",
+ "b2": "GitHub is where your app lives. It is free, and it also turns your app into a web page.",
+ "b2l": "Create account",
+ "b3h": "Copy Alyona",
+ "b3": "Tap the button, then “Create fork”. Now you own a copy. You can’t break mine.",
+ "b3l": "Copy Alyona",
+ "b4h": "Switch your page on",
+ "b4": "In your copy: <b>Settings</b> → <b>Pages</b>. Under “Branch” choose <b>main</b>, then <b>Save</b>. After a few minutes your Alyona runs at <b>yourname.github.io/alyona</b>. Reading and speaking work right away and cost nothing. Chrome works best.",
+ "b5h": "Hand her to Claude",
+ "b5": "Open claude.ai/code, or “Code” in the Claude app. Connect GitHub, choose your <b>alyona</b> and send this first message:",
+ "copy": "Copy message",
+ "copied": "Copied ✓",
+ "b5l": "Open claude.ai/code",
+ "first": "Hi Claude! Please read the file CLAUDE.md first. I have never programmed and I want to turn Alyona into my own Russian teacher. Explain everything in simple words, do only one step at a time and tell me exactly where to tap. First check whether my page is running. Then ask me what I want to learn first.",
+ "b6h": "Say what you want",
+ "b6": "For example: “I want to be able to order in a restaurant. Make me a lesson for that.” Claude builds it and shows you. If you like it, say: “Put it online.” If not, say what bothers you. That’s all there is to it. If something breaks, say that too. Everything can be brought back.",
+ "b7h": "Later: so that she answers",
+ "b7": "For the chat and a nicer voice, your copy needs its own key from <b>openrouter.ai</b>. Add a few euros, set a small limit and enter the key in the app under ⚙. Never write it into your files on GitHub, anyone can read those.",
+ "ih": "Where you could start",
+ "i1": "“Here are the words from my last lesson. Practise them with me.”",
+ "i2": "“Build lesson 2: the remaining letters.”",
+ "i3": "“The chat is too easy for me. Make it a little harder.”",
+ "i4": "“I want three new words every day, and the old ones should come back.”",
+ "other": "This is the way with Claude, because that’s how I build. It surely works with ChatGPT, Lovable and a million other tools too. You get to figure that one out yourself, you silly goose.",
+ "nh": "From me to you",
+ "nb": "<p>Many people never try something like this because they never learned to program. You don’t need to have. It’s enough to be curious, sit down, try things out and stay with it.</p><p>Everything you need for the start is on this page. You make the start yourself. Not for me, for you.</p><p>And when I see you’re sticking with it, I’m happy to help.</p><p>Michael</p>",
+ "foot": "<b>Alyona</b> · built by Michael with Claude · <a style=\"color:#fff\" href=\"https://github.com/michaelwartmann/alyona\">Code on GitHub</a> · <a style=\"color:#fff\" href=\"https://xn--iqru82bwkw.xn--rhqv96g/\">向日葵.世界</a>"
+}};
+let lang='de';try{lang=localStorage.getItem('alyona_lang')==='en'?'en':'de'}catch(e){}
+const tr=k=>I18N[lang][k]??I18N.en[k]??k;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>s.replace(/́/g,'');
+let voice=null;
+const pick=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^ru/i.test(x.lang)&&/google/i.test(x.name))||v.find(x=>/^ru/i.test(x.lang))||null}catch(e){}};
+try{pick();speechSynthesis.onvoiceschanged=pick}catch(e){}
+const say=(t,rate=.82)=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang='ru-RU';if(voice)u.voice=voice;u.rate=rate;speechSynthesis.speak(u)}catch(e){}};
+
+/* song lyrics */
+const L=[['SHE','Приве́т! Повтори́!','Privet! Povtori!','Hi! Say it after me!'],['SHE','Приве́т, приве́т!','Privet, privet!','Hi, hi!'],['YOU','Приве́т, приве́т!','',''],['SHE','Меня́ зову́т Алёна!','Menya zovut Alyona!','My name is Alyona!'],['SHE','Я учи́тель!','Ya uchitel!','I’m the teacher!'],['YOU','Я студе́нт!','Ya student!','I’m the student!'],['SHE','Раз, два, три!','Raz, dva, tri!','One, two, three!'],['YOU','Раз, два, три!','',''],['BOTH','Не бо́йся, не спеши́,','Ne boysya, ne speshi,','Don’t be scared, take it slow,'],['BOTH','Скажи́ со мной: класс, класс, класс!','Skazhi so mnoy: klass!','Say it with me: cool, cool, cool!']];
+const LYR_DE=["Hallo! Sprich mir nach!", "Hallo, hallo!", "", "Ich heiße Aljona!", "Ich bin die Lehrerin!", "Ich bin der Schüler!", "Eins, zwei, drei!", "", "Keine Angst, lass dir Zeit,", "Sag mit mir: klasse, klasse, klasse!"];
+function drawLyr(){$('lyr').innerHTML=L.map((r,i)=>`<div class="${r[0]==='YOU'?'you':''}"><b>${tr(r[0])}</b><span><span class="ru">${r[1]}</span>${r[2]?`<small>${r[2]} · ${lang==='de'?LYR_DE[i]:r[3]}</small>`:''}</span></div>`).join('')}
+
+/* ladder: ring index, Russian (with stress), transliteration, meaning */
+const N=()=>($('nm').value.trim()||'Алекс').slice(0,20);
+const S=[
+ [0,'Приве́т!','Privét!','Hi!'],
+ [1,'Меня́ зову́т {n}.','Menyá zovút {n}.','My name is {n}.'],
+ [1,'Как дела́?','Kak delá?','How are you?'],
+ [2,'Хорошо́, спаси́бо!','Khoroshó, spasíbo!','Good, thanks!'],
+ [2,'Я из Герма́нии.','Ya iz Germánii.','I’m from Germany.'],
+ [3,'Я учу́ ру́сский.','Ya uchú rússkiy.','I’m learning Russian.'],
+ [3,'О́чень прия́тно!','Óchen’ priyátno!','Nice to meet you!'],
+ [4,'Я хочу́ ко́фе, пожа́луйста.','Ya khochú kófe, pozhálusta.','A coffee, please.'],
+ [4,'Где метро́?','Gde metró?','Where is the metro?']
+];
+const LAD_DE=["Hallo!", "Ich heiße {n}.", "Wie geht’s?", "Gut, danke!", "Ich komme aus Deutschland.", "Ich lerne Russisch.", "Freut mich!", "Einen Kaffee, bitte.", "Wo ist die U-Bahn?"];
+const mean=i=>lang==='de'?LAD_DE[i]:S[i][3];
+const praise=['Класс!','Отли́чно!','Молоде́ц!','Хорошо́!'];
+let done=new Set(),cur=0;
+const fill=s=>s.replace('{n}',esc(N()));
+const open=i=>S[i][0]===0||[...done].some(j=>S[j][0]===S[i][0]-1);
+function drawRings(){
+ const R=$('rings');let h='';
+ for(const k of [14,24,32,39])h+=`<div class="r" style="width:${k*2}%;height:${k*2}%"></div>`;
+ const per={};S.forEach(s=>per[s[0]]=(per[s[0]]||0)+1);const seen={};
+ S.forEach((s,i)=>{const ring=s[0];const n=per[ring];const j=seen[ring]=(seen[ring]||0)+1;
+  const ang=(j-1)/n*2*Math.PI-Math.PI/2+(ring%2?0:Math.PI/2)+(ring>2?.35:0);const rad=[0,14,24,32,39][ring];
+  const x=50+rad*Math.cos(ang),y=50+rad*Math.sin(ang);
+  const cls=done.has(i)?'done':open(i)?'':'lock';
+  h+=`<button class="dot ${cls} ${i===cur?'on':''}" style="left:${x}%;top:${y}%" data-i="${i}" aria-label="${tr('step')} ${i+1}">${fill(s[1]).replace(/,.*$/,'').split(' ').slice(0,2).join(' ')}</button>`});
+ R.innerHTML=h;
+}
+function show(i){
+ cur=i;const s=S[i];drawRings();
+ $('panel').innerHTML=`<div class="say">${fill(s[1])}</div><div class="tr">${fill(s[2])}</div><div class="en">${fill(mean(i))}</div>
+ <div class="row"><button class="go" id="hear">${tr('hear')}</button><button id="slow">${tr('slow')}</button><button id="did">${tr('did')}</button></div>`;
+ $('hear').onclick=()=>say(fill(s[1]).replace(/&[^;]+;/g,''));
+ $('slow').onclick=()=>say(fill(s[1]).replace(/&[^;]+;/g,''),.55);
+ $('did').onclick=()=>{done.add(i);const p=praise[done.size%praise.length];say(p);
+  const next=S.findIndex((t,k)=>!done.has(k)&&open(k));
+  $('herline').innerHTML=next<0?'<span class="ru">Ты сможешь!</span> '+tr('top'):`<span class="ru">${p}</span> ${tr('next')}`;
+  if(next>=0)show(next);else drawRings()};
+}
+$('rings').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)show(+b.dataset.i)});
+$('nm').addEventListener('input',()=>show(cur));
+
+/* teachers: examples from italki, seen on 28 Dec 2026 */
+const TE=[
+ ['Aliona','28752583','9 €',{de:'Aus Belarus. Hat Deutsch auf Lehramt studiert. Viel Aussprache, viel Reden.',en:'From Belarus. Trained as a teacher of German. Lots of pronunciation, lots of talking.'}],
+ ['Ina','10017531','14 €',{de:'Deutsch und Russisch als Muttersprachen, ausgebildet für Russisch als Fremdsprache. Eigene Anfängerkurse.',en:'Native in German and Russian, certified to teach Russian as a foreign language. Own beginner courses.'}],
+ ['Natalia','8197733','15 €',{de:'Ausgebildete Lehrerin, spricht sehr gut Deutsch. Geduldig, ohne Angst vor Fehlern.',en:'Certified teacher with very good German. Patient, no fear of mistakes.'}],
+ ['Yulya','8879580','17 €',{de:'Studierte Lehrerin, zehn Jahre Erfahrung, fließend Deutsch.',en:'Trained teacher, ten years of experience, fluent German.'}]
+];
+function drawT(){$('tcards').innerHTML=TE.map(x=>`<a class="tcard" href="https://www.italki.com/en/teacher/${x[1]}/russian" rel="noopener"><b>${x[0]}</b><span class="pr">${tr('ca')} ${x[2]} ${tr('hour')}</span><span>${x[3][lang]}</span></a>`).join('')}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('first').textContent);$('copy').textContent=tr('copied')}catch(e){getSelection().selectAllChildren($('first'))}};
+$('nm').value=(()=>{try{return JSON.parse(localStorage.getItem('aly_nameLat')||'""')}catch(e){return ''}})()||'Alex';
+
+function setLang(l){lang=l;try{localStorage.setItem('alyona_lang',l)}catch(e){}
+ document.documentElement.lang=l;document.title=tr('title');
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=I18N[l][el.dataset.i];if(v!=null)el.innerHTML=v});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ $('first').textContent=tr('first');drawLyr();drawT();show(cur)}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+setLang(lang);
+}
+</script>
+</body>
+</html>

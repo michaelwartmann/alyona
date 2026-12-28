@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Алёна · Russisch lernen</title>
+<meta name="theme-color" content="#1c3f94">
+<link rel="icon" href="../media/icon.png"><link rel="apple-touch-icon" href="../media/icon.png"><link rel="manifest" href="../app.webmanifest">
+<link rel="stylesheet" href="../fonts/fonts.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <div class="top"><a href="../" aria-label="Zurück">‹</a><b>Алёна</b>
+  <div class="lang" role="group" aria-label="Sprache / Language"><button data-l="de">DE</button><button data-l="en">EN</button></div><button class="gear" id="gear" aria-label="Einstellungen / Settings">⚙</button></div>
+ <div class="tabs" role="tablist">
+  <button role="tab" data-p="lesson" id="t-lesson"></button>
+  <button role="tab" data-p="speak" id="t-speak"></button>
+  <button role="tab" data-p="chat" id="t-chat"></button>
+ </div>
+ <main>
+  <section class="pane" id="p-lesson" role="tabpanel"></section>
+  <section class="pane" id="p-speak" role="tabpanel"></section>
+  <section class="pane" id="p-chat" role="tabpanel"></section>
+ </main>
+</div>
+<div class="set" id="set" hidden></div>
+<script src="../config.js"></script>
+<script src="stress.js"></script>
+<script src="texts.js"></script>
+<script src="content.js"></script>
+<script src="prompts.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
