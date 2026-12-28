@@ -211,6 +211,10 @@ footer b{color:#fff}
 </section>
 <footer><div class="wrap" data-i="foot"></div></footer>
 <script>
+// Progress carried over from the old address (only if there is none here yet)
+(function(){const m=location.hash.match(/^#p=(.+)$/);if(!m)return;
+ try{if(localStorage.getItem('aly_l_step')==null){const o=JSON.parse(decodeURIComponent(m[1]));for(const k in o)if(/^aly/.test(k)&&k!=='aly_key')localStorage.setItem(k,String(o[k]))}}catch(e){}
+ history.replaceState(null,'',location.pathname+location.search)})();
 {
 const $=id=>document.getElementById(id);
 const I18N={de:{
